@@ -129,6 +129,30 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
     `@cache({"check", "$check"}))`<br>
     使用缓存, $check是方法的变量(通过引用返回),缓存的过期通过调用$check($data, $create_time)判断, 返回false表示过期, 如$check = newFileExpiredChecker('file.tmp'); 通过判断file.tmp是否修改, 判断缓存是否过期.
 
+    框架默认使用apc缓存，可以通过配置文件指定其他缓存方式如：
+    ```JSON
+    {
+    ...
+    
+    "tinyESB\\rsapi\\Invoker": {
+        "properties": {
+            "cache":"invokeCache"// 1.指定接口调用使用的缓存实例
+        } 
+    },
+     //缓存实例的配置
+    "invokeCache":{
+        "class":"utils\\RedisCache",
+        "singleton":true,
+        "properties":{
+            "serialize":true,
+            "host":"127.0.0.1",
+            "port":"6379"
+        }
+    },
+
+    ...
+    }
+    ```
 ### 属性注释
 
 在方法的属性中声明的注释
@@ -320,4 +344,3 @@ caoym\\phprs\\Router"的属性"export_apis"为true
     @return: status,header,cookie, body,res
     @throws:status,header,cookie, body
     @param: $.path[?], $._SERVER.HTTP_X_???, $._GET.?, $._POST.?
-
