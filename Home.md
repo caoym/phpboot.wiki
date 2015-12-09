@@ -136,7 +136,7 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
     
     "tinyESB\\rsapi\\Invoker": {
         "properties": {
-            "cache":"invokeCache"// 1.指定接口调用使用的缓存实例
+            "cache":"@invokeCache"// 1.指定接口调用使用的缓存实例
         } 
     },
      //缓存实例的配置
