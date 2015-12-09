@@ -311,8 +311,7 @@ class DocSample
 ![](https://github.com/caoym/phprs/blob/master/doc/doc_sample_1.png)
 
 开启方式为设置"
-caoym\\
-phprs\\Router"的属性"export_apis"为true
+caoym\\phprs\\Router"的属性"export_apis"为true
 目前支持文档化的注释有:
 
     @route
@@ -321,5 +320,3 @@ phprs\\Router"的属性"export_apis"为true
     @throws:status,header,cookie, body
     @param: $.path[?], $._SERVER.HTTP_X_???, $._GET.?, $._POST.?
 
-## 扩展框架
-TODO...
