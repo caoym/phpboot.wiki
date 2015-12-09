@@ -203,19 +203,28 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
 
 ```JSON
     {
-        "tinyESB\\rsapi\\RouterWithCache": 
+        "caoym\\
+phprs\\RouterWithCache": 
         { //下面是针对RouterWithCache的配置
             "properties": 
             {
                 "api_path": "{app_root}/apis/", //扫描api类的目录
-                "cache":"@tinyESB\\util\\Cache" //缓存的实现类
+                "cache":"@caoym\\util\\Cache" //缓存的实现类
             }
         },
-        "tinyESB\\rsapi\\Router": 
+        "caoym\\phprs\\Router": 
         { // 针对Router的配置
             "properties": 
             {
-                "hooks": ["Hook","Hook1"] //指定hook执行顺序
+                "hooks": ["Hook1","Hook2"] //指定hook执行顺序
+            }
+        },
+        "MyApi":
+        {
+            "properties": 
+            {
+                "conf1": "conf value 1",
+                "conf2": "conf value 2"
             }
         }
     }
@@ -223,7 +232,7 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
 
 ## hook实现
 
-hook实现与接口实现完全一致, 不同的是hook要放在api目录下的hooks中, 同时在配置文件中指定tinyESB\rsapi\Router的hooks
+hook实现与接口实现完全一致, 不同的是hook要放在api目录下的hooks中, 同时在配置文件中指定caoym\phprs\Router的hooks
 
 hook会在api被调用前, 按配置的顺序执行, 只有匹配路由规则的hook会被执行.
 
@@ -301,7 +310,9 @@ class DocSample
 
 ![](https://github.com/caoym/phprs/blob/master/doc/doc_sample_1.png)
 
-开启方式为设置"tinyESB\\rsapi\\Router"的属性"export_apis"为true
+开启方式为设置"
+caoym\\
+phprs\\Router"的属性"export_apis"为true
 目前支持文档化的注释有:
 
     @route
