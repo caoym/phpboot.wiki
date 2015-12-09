@@ -203,8 +203,7 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
 
 ```JSON
     {
-        "caoym\\
-phprs\\RouterWithCache": 
+        "caoym\\phprs\\RouterWithCache": 
         { //下面是针对RouterWithCache的配置
             "properties": 
             {
@@ -219,7 +218,8 @@ phprs\\RouterWithCache":
                 "hooks": ["Hook1","Hook2"] //指定hook执行顺序
             }
         },
-        "MyApi":
+        //接口类配置
+        "MyApi1":
         {
             "properties": 
             {
