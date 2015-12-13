@@ -331,9 +331,9 @@ class DocSample
 
 生成的文档如下:
 
-![](https://github.com/caoym/phprs/blob/master/doc/doc_sample_0.png)
+![](https://github.com/caoym/phprs-restful/blob/master/doc/doc_sample_0.png)
 
-![](https://github.com/caoym/phprs/blob/master/doc/doc_sample_1.png)
+![](https://github.com/caoym/phprs-restful/blob/master/doc/doc_sample_1.png)
 
 开启方式为设置"
 caoym\\phprs\\Router"的属性"export_apis"为true
