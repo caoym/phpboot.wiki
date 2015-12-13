@@ -342,5 +342,5 @@ caoym\\phprs\\Router"的属性"export_apis"为true
     @route
     @path
     @return: status,header,cookie, body,res
-    @throws:status,header,cookie, body
+    @throws:status,header,cookie, body,res
     @param: $.path[?], $._SERVER.HTTP_X_???, $._GET.?, $._POST.?
