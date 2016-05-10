@@ -1,4 +1,5 @@
 # phprs用户手册
+
 ## 定义接口
 phprs通过@注释定义类的路由、绑定输入输出、管理依赖
 
@@ -205,7 +206,8 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
 
 1. 框架通过conf.json初始化接口类和框架内部类
 2. 典型的配置文件如下
-```JSON
+
+    ```JSON
     {
         "key": //类的标示，如果没有指定"class"，则此"key"将作为类名
         {
@@ -222,12 +224,12 @@ phprs通过@注释定义类的路由、绑定输入输出、管理依赖
         "key1":{
             ...
         }
-```
+    ```
 3. 示例
 
-假设存在Users类，通过conf.json进行配置如数据库等
-```PHP
-class Users{
+    假设存在Users类，通过conf.json进行配置如数据库等
+    ```PHP
+    class Users{
 
     /**
      * @property({"default":"@default_db"}) 数据库PDO实例，并定义了默认值@default_db
@@ -239,11 +241,11 @@ class Users{
      * @property 头像保存路径
      */
     public $avatar_files;
-}
-```
-则起配置可以是
-```JSON
-{
+    }
+    ```
+    则起配置可以是
+    ```JSON
+    {
     "Users":{
         "properties": {
             "avatar_files": "/var/avatar_files/"
@@ -259,18 +261,18 @@ class Users{
             "passwd":"test"
         }
     }
-}
-```
-框架通过配置文件实例化Users对象，如果配置文件中未对Users进行定义，则框架只是简单的调用new Users()。目前框架定义了Users且指定了avatar_files属性，则框架将：
-1. 先通过ReflectionClass::newInstanceWithoutConstructor创建对象(注意此时构造函数__construct不会被调用)，
-2. 设置avatar_files属性(同样通过ReflectionClass，所以属性可以是private)
-3. 最后调用构造函数。也就是说在Users类的__construct可以安全的访问其属性，因为此时属性已初始化
-值得注意的是，$db并没有在Users的配置中定义，所以将使用默认值@default_db，@表示其为对象实例，default_db作为类名进行创建，当然同样创建过程可以在配置文件中指定，所以此时将使用default_db配置项目
+    }
+    ```
+    框架通过配置文件实例化Users对象，如果配置文件中未对Users进行定义，则框架只是简单的调用new Users()。目前框架定义了Users且指定了avatar_files属性，则框架将：
+    1. 先通过ReflectionClass::newInstanceWithoutConstructor创建对象(注意此时构造函数__construct不会被调用)，
+    2. 设置avatar_files属性(同样通过ReflectionClass，所以属性可以是private)
+    3. 最后调用构造函数。也就是说在Users类的__construct可以安全的访问其属性，因为此时属性已初始化
+    值得注意的是，$db并没有在Users的配置中定义，所以将使用默认值@default_db，@表示其为对象实例，default_db作为类名进行创建，当然同样创建过程可以在配置文件中指定，所以此时将使用default_db配置项目
 
 4. 框架配置
 
-```JSON
-{
+    ```JSON
+    {
     "caoym\\phprs\\Router": {
         "properties": {
             "export_apis":true //是否允许导出接口文档,若为True，可以通过访问 http://host:port/apis/查看接口定义
@@ -307,9 +309,9 @@ class Users{
     		"passwd":"xxxxxx"  		
     	}
     }*/
-}	
+    }	
 
-```
+     ```
 
 ## hook实现
 
