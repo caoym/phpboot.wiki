@@ -1,5 +1,5 @@
 * [Quick Start](https://github.com/caoym/phprs-restful/wiki/Quick-start)
 * [Implement APIs](https://github.com/caoym/phprs-restful/wiki/Implement-APIs)
 * [Config APIs](https://github.com/caoym/phprs-restful/wiki/Config)
-* [Hook](https://github.com/caoym/phprs-restful/wiki/Hook)
+* [Hook](https://github.com/caoym/phprs-restful/wiki/Hook-English)
 * [Auto document](https://github.com/caoym/phprs-restful/wiki/%E6%96%87%E6%A1%A3%E7%94%9F%E6%88%90)
