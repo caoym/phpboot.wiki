@@ -23,7 +23,7 @@ _必选_
 
 > @path("/myapi")
 
-指定此类下所有接口都在/myapi路径下(这里指url路径, 而不是文件在磁盘上的路径)，默认从第一季路径开始匹配，可以通过conf.json设置url_begin指定从何处开始匹配。
+指定此类下所有接口都在/myapi路径下(这里指url路径, 而不是文件在磁盘上的路径)，默认从第一级路径开始匹配，可以通过conf.json设置url_begin指定从何处开始匹配。
 ```JSON
 {
     "caoym\\phprs\\Router": {
