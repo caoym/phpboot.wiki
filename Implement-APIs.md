@@ -46,29 +46,29 @@ _Required_
 
 Examples:
 
-> @route("GET", "func1")
+> @route({"GET", "func1"})
 
 Match GET /myapi/func1
 
->  @route("*", "func1")
+>  @route({"*", "func1"})
 
 Match /myapi/func1 with all http methods
 
-> @route("GET", "func1?param1=xxx&param2=123")
+> @route({"GET", "func1?param1=xxx&param2=123"})
 
 Match GET /myapi/func1?param1=xxx&param2=123 or /myapi/func1?param2=123&param=xxx
 
-> @route("GET", "patha/*")
+> @route({"GET", "patha/*"})
 
 Match GET /myapi/patha/*， such as /myapi/patha/123, but not match /myapi/patha/
 
-> @route("GET", "patha/*\/pathb")
+> @route({"GET", "patha/*\/pathb"})
 
 Match GET /myapi/patha/*/pathb
   
-> @route("GET", "resources/type1")
-@route("GET", "resources/type2")
-@route("GET", "resources/type3")
+> @route({"GET", "resources/type1"})
+@route({"GET", "resources/type2"})
+@route({"GET", "resources/type3"})
 
 Means any of those route can dispatch this function
 
