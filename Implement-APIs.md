@@ -179,11 +179,11 @@ _Optional_
 
 Examples:
 
-> @cache({"ttl", 3600}))
+> @cache({"ttl", 3600})
 
 Use ttl
 
-> @cache({"check", "$check"}))
+> @cache({"check", "$check"})
 
 Use dynamic strategy to check caches. $check is set in method, and will be invoked to check cache expired with ```$check($data, $create_time)```,  for examples use ```$check = new FileExpiredChecker('file.tmp');``` to make cache invalidated if file.tmp modified.
 
