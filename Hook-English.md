@@ -1,4 +1,4 @@
-1. The implement of a hook is same as API
+1. The implement of a hook is the same as API
     
     ```PHP
     /**
