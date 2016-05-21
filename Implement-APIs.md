@@ -173,7 +173,7 @@ If NotFoundException, then output "404 Not Found".
 
 ### @cache
 
-Enable cache for this method. If all params between to calls, the last call will use cache.
+Enable cache for this method. If all params of the method are identical, the following calls will use cache.
 
 _Optional_
 
