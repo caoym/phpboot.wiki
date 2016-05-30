@@ -21,7 +21,12 @@ class HelloWorld
 New file your-project-dir/conf.json
 ```JSON
 {
-}
+    "caoym\\phprs\\Router": {
+        "properties": {
+            "export_apis":true
+        }
+    }
+}  
 ```
 ## 3. Download phprs
 Copy phprs-restful/lib/* --> your-project-dir/../lib/
