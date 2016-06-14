@@ -17,11 +17,11 @@
     }
     ```
 2. Put hook class file in your-project-dir/apis/hooks
-3. config caoym\phprs\Router
+3. config phprs\Router
 
     ```JSON
     {
-    "caoym\\phprs\\Router": {
+    "phprs\\Router": {
         "properties": {
             "hooks":["HookAuth"] 
         } 
