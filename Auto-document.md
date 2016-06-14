@@ -1,4 +1,4 @@
-To enable Auto document, config "caoym\\phprs\\Router", set "export_apis" as true, then open "http://your-domain.com/apis/") to visit document.
+To enable Auto document, config "phprs\\Router", set "export_apis" as true, then open "http://your-domain.com/apis/") to visit document.
 
 ``` PHP
 <?php
