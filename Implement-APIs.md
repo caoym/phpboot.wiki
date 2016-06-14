@@ -25,7 +25,7 @@ Examples:
 Specify that all /myapi/* will route to this class. Matching is begin from root of the path by default, or set url_begin in conf.json
 ```JSON
 {
-    "caoym\\phprs\\Router": {
+    "phprs\\Router": {
         "properties": {
             "url_begin":1 // if url is "/abc/123", then 1st path node "/abc/" will be ignored.
         } 
