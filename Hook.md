@@ -1,4 +1,4 @@
-hook实现与接口实现完全一致, 不同的是hook要放在api目录下的hooks中, 同时在配置文件中指定caoym\phprs\Router的hooks
+hook实现与接口实现完全一致, 不同的是hook要放在api目录下的hooks中, 同时在配置文件中指定phprs\Router的hooks
 
 hook会在api被调用前, 按配置的顺序执行, 只有匹配路由规则的hook会被执行.
 
@@ -15,7 +15,6 @@ hook中即可以修改请求, 也可以修改响应.
     ```PHP
     /**
      * @path("/hw")
-     * @author caoym
      */
     class HookApiName
     {
