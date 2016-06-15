@@ -1,48 +1,8 @@
-## 1. Write an api 
-Make the dir your-project-dir/apis, and put in HelloWorld.php
-```PHP
-<?php
-/**
- * 
- * @path("/hw")
- */
-class HelloWorld
-{
-    /** 
-     * @route({"GET","/"})
-     */
-    public function doSomething1() {
-        return ['msg'=>'Hello World!'];
-    }
-}
-```
+## 1. Download phprs source to your own path 
 
-## 2. Config it
-New file your-project-dir/conf.json
-```JSON
-{
-}  
-```
-## 3. Download phprs
-Copy phprs-restful/lib/* --> your-project-dir/../lib/
+For example: /home/www/phprs-restful-master
 
-## 4. index.php
-Create your-project-dir/index.php
-
-```PHP
-<?php
-use phprs\util\IoCFactory;
-use phprs\util\ClassLoader;
-    
-require_once __DIR__.'/../lib/phprs/AutoLoad.php';
-ClassLoader::addInclude(__DIR__.'/apis/');
-      
-$factory  = new IoCFactory(__DIR__.'/conf.json');
-$router = $factory->create('phprs\\RouterWithCache');
-$router();
-```
-
-## 5. Setting webserver
+## 2. Setting webserver
 Route RESTful requests to index.php, for example:
     
 > Nginx
@@ -51,6 +11,29 @@ Route RESTful requests to index.php, for example:
         rewrite ^(/.*)?$ /index.php$1 break;
     }
     
+Samples:
+
+    server {
+        listen       80 default_server;
+        server_name  localhost;
+        root         /home/www/phprs-restful-master; 
+        index  index.php index.html;
+
+        # Load configuration files for the default server block.
+        include /etc/nginx/default.d/*.conf;
+
+        location /api {
+            rewrite ^(/.*)?$ /index.php break;
+        }
+        location ~ \.php$ {
+            root /home/www/phprs-restful-master;
+            fastcgi_pass   127.0.0.1:9000;
+            fastcgi_index  index.php;
+            fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
+            include        fastcgi.conf;
+        }
+    }
+
 > Apache
     
     RewriteEngine on
@@ -60,9 +43,17 @@ Route RESTful requests to index.php, for example:
     RewriteRule ^(.*)$ /index.php/$1 [L]
 
 
-## 6. Result
+## 3. Result
 Request
-> GET http://localhost/hw
+
+> GET http://localhost/api/hw
 
 Response
 > {"msg":"Hello World!"}
+
+Request
+
+> GET http://localhost/api/apis/
+
+Response
+> Documents
