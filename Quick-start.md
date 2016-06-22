@@ -7,8 +7,8 @@ Route RESTful requests to index.php, for example:
     
 > Nginx
     
-    location / {
-        rewrite ^(/.*)?$ /index.php$1 break;
+    location /api {
+        rewrite ^(/.*)?$ /index.php;
     }
     
 Samples:
@@ -23,7 +23,7 @@ Samples:
         include /etc/nginx/default.d/*.conf;
 
         location /api {
-            rewrite ^(/.*)?$ /index.php break;
+            rewrite ^(/.*)?$ /index.php;
         }
         location ~ \.php$ {
             root /home/www/phprs-restful-master;
@@ -40,7 +40,7 @@ Samples:
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond $1 !^(index\.php)
-    RewriteRule ^(.*)$ /index.php/$1 [L]
+    RewriteRule ^(.*)$ /example/index.php/$1 [L]
 
 
 ## 3. Result
