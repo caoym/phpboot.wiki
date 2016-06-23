@@ -16,7 +16,7 @@ Samples:
     server {
         listen       80 default_server;
         server_name  localhost;
-        root         /home/www/phprs-restful-master; 
+        root         /home/www/phprs-restful-master/example/public; 
         index  index.php index.html;
 
         # Load configuration files for the default server block.
@@ -26,7 +26,7 @@ Samples:
             rewrite ^(/.*)?$ /index.php;
         }
         location ~ \.php$ {
-            root /home/www/phprs-restful-master;
+            root /home/www/phprs-restful-master/example/public;
             fastcgi_pass   127.0.0.1:9000;
             fastcgi_index  index.php;
             fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
@@ -40,7 +40,7 @@ Samples:
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond $1 !^(index\.php)
-    RewriteRule ^(.*)$ /example/index.php/$1 [L]
+    RewriteRule ^(.*)$ /example/public/index.php/$1 [L]
 
 
 ## 3. Result
