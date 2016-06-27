@@ -48,7 +48,11 @@ Examples:
 
 > @route({"GET", "func1"})
 
-Match GET /myapi/func1
+Match GET /myapi/func1 or GET /myapi/func1/xxxx
+
+> @route({"GET", "func1"， true})
+
+Strict route, match GET /myapi/func1, not match /myapi/func1/xxxx
 
 >  @route({"*", "func1"})
 
