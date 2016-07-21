@@ -197,14 +197,14 @@ PHRRS use APC by default, to use other cache implement, see：
 {
     ...
 
-    "tinyESB\\rsapi\\Invoker": {
+    "phprs\\Invoker": {
         "properties": {
         "cache":"@invokeCache"// 1.use the instance of invokeCache
         }
     },
      //2. define the instance 
     "invokeCache":{
-        "class":"utils\\RedisCache",
+        "class":"phprs\\util\\RedisCache",
         "singleton":true,
         "properties":{
             "serialize":true,
