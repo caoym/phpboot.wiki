@@ -36,11 +36,13 @@ Samples:
 
 > Apache
     
-    RewriteEngine on
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond $1 !^(index\.php)
-    RewriteRule ^(.*)$ /example/public/index.php/$1 [L]
+    DocumentRoot "/var/www/phprs-restful-master/example/public"
+    <Directory "/var/www/phprs-restful-master/example/public">
+        Options Includes ExecCGI FollowSymLinks 
+        AllowOverride All 
+        Require all granted
+    </Directory>
+
 
 
 ## 3. Result
