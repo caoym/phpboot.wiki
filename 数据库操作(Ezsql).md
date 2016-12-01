@@ -1,9 +1,71 @@
 Ezsql目前已完全集成到Phprs中，是一个简单易用的数据库操作类，可操作的数据库包括但不限于Mysql、MsSql。
 
 # 如何使用：
+## 修改配置文件
+使用方法非常简单，直接修改下配置文件`conf.php`就可以，在配置文件的最后加上数据库配置相关内容，包括数据库名称、用户名、密码等。
 
-`$db = new \PDO($dsn, $username, $passwd);`
+```
+   //db config sample, and ezphp can work with PDO simply
+    ,
+    "db"=>[
+	"singleton"=>true,
+    	"class"=>"PDO",
+    	"pass_by_construct"=>true,
+    	"properties"=>[
+    		"dsn"=>"mysql:host=127.0.0.1;dbname=xxxxxx;charset=UTF8",
+    		"username"=>"xxxxxx",
+    		"passwd"=>"xxxxxx"  		
+    	]
+    ]
 
+```
+
+具体可参看：`/example/conf.php`中的示例。
+## 具体使用范例
+下面是一段调出数据库中所有记录的范例供参考。
+```
+<?php
+use phprs\util\Verify;
+use phprs\util\exceptions\Forbidden;
+use phprs\util\Logger;
+use phprs\util\exceptions\NotFound;
+use phprs\ezsql\Sql;
+use phprs\util\exceptions\BadRequest;
+
+/**
+ * @path("/orders/")
+ */
+class Orders
+{
+    /**
+	 * 获得db_orders中所有的数据记录
+     * @route({"GET","/"})
+     * @return({"body"})
+     */
+    public function getAllOrders() {
+        return Sql::select('*')->from('db_orders')->get($this->db);
+    }
+    /**
+	 * 依据带参数的路由url中的id来获得指定数据
+     * @route({"GET","/*"})
+     * @param({"id", "$.path[1]"})
+     * @return({"body"})
+     */
+    public function getOrderById($id) {
+        return Sql::select('*')->from('db_orders')->where('id=?',$id)->get($this->db);
+    }        
+	
+	/**
+	 * 下面定义使用在conf.php中配置的默认数据库
+     * @property({"default":"@db"})
+     * @var \PDO
+    */
+    public $db;	
+	
+}
+```
+
+# 数据库相关语法
 ## 查询记录SELECT
 ```
 $res = Sql::select('a, b')
