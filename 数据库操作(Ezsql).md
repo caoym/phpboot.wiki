@@ -119,4 +119,4 @@ $res = Sql::select('uid')->from('db_orders')->where('realname = ? AND uid <> ?',
 **Phprs分页实现**
 待更新...
 
-更多参看示例文件：(/example/apis/Users.php)[https://github.com/caoym/phprs-restful/blob/master/example/apis/Users.php]
+更多参看示例文件：[/example/apis/Users.php](https://github.com/caoym/phprs-restful/blob/master/example/apis/Users.php)
