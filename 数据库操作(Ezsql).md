@@ -1,7 +1,7 @@
 Ezsql目前已完全集成到Phprs中，是一个简单易用的数据库操作类，可操作的数据库包括但不限于Mysql、MsSql。
 
 # 如何使用：
-## 修改配置文件
+### 1、修改配置文件
 使用方法非常简单，直接修改下配置文件`conf.php`就可以，在配置文件的最后加上数据库配置相关内容，包括数据库名称、用户名、密码等。
 
 ```
@@ -21,7 +21,7 @@ Ezsql目前已完全集成到Phprs中，是一个简单易用的数据库操作�
 ```
 
 具体可参看：`/example/conf.php`中的示例。
-## 具体使用范例
+### 2、具体使用范例
 下面是一段调出数据库中所有记录的范例供参考。
 ```
 <?php
@@ -104,3 +104,17 @@ $rows = Sql::deleteFrom('table')
    ->exec($db)
    ->rows
 ```
+
+## 其它用法示例
+**带条件的查询示例** 
+```
+$result = Sql::select('*')->from('db_orders')->where('id=?',$id)->get($this->db);
+```
+
+**带多个条件的查询示例(AND、OR)** 
+```
+$res = Sql::select('uid')->from('db_orders')->where('realname = ? AND uid <> ?', $realnameval, $uidval)->get($this->db);
+```
+
+**Phprs分页实现**
+待更新...
