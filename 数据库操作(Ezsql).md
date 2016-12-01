@@ -66,7 +66,7 @@ class Orders
 ```
 
 # 数据库相关语法
-## 查询记录SELECT
+### 查询记录SELECT
 ```
 $res = Sql::select('a, b')
    ->from('table')
@@ -78,7 +78,7 @@ $res = Sql::select('a, b')
    ->forUpdate()->of('d')
    ->get($db);
 ```
-## 更新记录UPDATE
+### 更新记录UPDATE
 ```
 $rows = Sql::update('table')
    ->set('a', 1)
@@ -88,14 +88,14 @@ $rows = Sql::update('table')
    ->exec($db)
    ->rows
 ```
-## 插入数据INSERT
+### 插入数据INSERT
 ```
 $newId = Sql::insertInto('table')
    ->values(['a'=>1])
    ->exec($db)
    ->lastInsertId()
 ```
-## 删除数据DELETE
+### 删除数据DELETE
 ```
 $rows = Sql::deleteFrom('table')
    ->where('b=?', 2)
@@ -105,7 +105,7 @@ $rows = Sql::deleteFrom('table')
    ->rows
 ```
 
-## 其它用法示例
+### 其它用法示例
 **带条件的查询示例** 
 ```
 $result = Sql::select('*')->from('db_orders')->where('id=?',$id)->get($this->db);
